@@ -279,6 +279,46 @@
       "hard_bound": 400,
       "checker": "evm-equivalence-v1",
       "reference_hash": "aed92bcea0ca53ddf3a42ebd9e0620d93ad881058afe23381b316c89c428f2b1"
+    },
+    {
+      "id": "fndsa512-product-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 44206,
+      "min_step_delta": 440,
+      "hard_bound": 4000,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "be03d3248accc14fae3a62c445ba4d77cb5033d86bdbc271c27d0f0f154dda39"
+    },
+    {
+      "id": "mldsa65-unpackz-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 12345,
+      "min_step_delta": 120,
+      "hard_bound": 1500,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "a87e901c330224d633d070dc109de25456d54d4c59122989bb29848f71b153e6"
+    },
+    {
+      "id": "keccak4y-round-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 3151,
+      "min_step_delta": 30,
+      "hard_bound": 400,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "48f6523d035427c0849315c58a8836e212f63159b9d42d0833058a886beac8ea"
+    },
+    {
+      "id": "p521-field-mul-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 1037,
+      "min_step_delta": 10,
+      "hard_bound": 150,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "2be01f8e80c77e5cef99f659387b484c3cdc57fc668eb7ecbde3fcad428f831e"
     }
   ]
 }
