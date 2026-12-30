@@ -12,7 +12,7 @@
   "minimumGitHubAccountAgeDays": 30,
   "appId": 15368,
   "verifierAppId": 15368,
-  "policyHash": "dddf2fc8f0346e256d79a29c8807afebd81c82259c2753f197d3f5b5517bac49",
+  "policyHash": "636e11ddf9f81ada268e6bb2e157bb3b7dbc92a0fe6dcb58c4781e70d58e60ad",
   "contract": "0xb8b9102Db3777C43113046E4470e33e5fa358A53",
   "codeHash": "3e66008755f063daf79718596f9c6ba4a26b7fd8cc502a770811a15a42e52054",
   "initialCodeHash": "5e3a83299f487c285d19cda552a043c84763c24dfbada4ec54ef63fdf6f245c0",
@@ -20,6 +20,7 @@
   "deploymentTx": "0xe76f03110c4dfa55f3f35fb67575969446a31d8f3379ebfc4a4b25c067dc3e97",
   "legacyLedgers": [],
   "priorPolicyHashes": [
+    "dddf2fc8f0346e256d79a29c8807afebd81c82259c2753f197d3f5b5517bac49",
     "b009b6c79c0ab163235b8263cb6bcd67d1012e46189595aa4ca61efc04ab843b",
     "7c995436c9c03f13005180f41aa6a7d75c9750944d64df650d2214b392454880",
     "50dd614bc0208b8e37768bcbfdec30736a37b9abe9d790bea26367e4ab0d2e70",
