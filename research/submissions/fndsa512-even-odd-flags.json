@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-ratchets",
+  "kind": "algorithm",
+  "title": "FN-DSA-512 product in 25,345 gas with exact even/odd SWAR flags on the top-aligned layout",
+  "claim": "Local EVM diagnostic and reference-model harness report 25,345 worst-case gas on successful paths for fndsa512-product-evm, 488 below the credited 25,833 frontier of PR #1088 and clearing the 440 minimum step by 48. The 2,013-byte runtime fits the 2,048-byte cap. Equivalence checked against reference bytecode and model: 1,050 systematic field tuples, single-field edges at 12288/12289/16383 on zero and all-ones bases, 203 random/zero/all-ones trials, all byte-identical including the sparse-carry flag word (all-ones flag word is zero, preserved).",
+  "novelty": "Keep PR #1088 top-aligned unmasked in-place product layout; replace its four-row flag block (116 gas/group) with exact even/odd SWAR flags (101 gas/group). Reference sparse carries simplify: g0=f0 and g1..g3 are fields of (f1|f2<<14|f3<<28)+c1 with c1=[f0+(f3>>8)>=16384]. WH=((W&~top)+H)^(W&top), H=(f3>>8) per row, top=bit55 per 56-bit row slot, gives per-slot (y+H) mod 2^56 with no inter-row carry, so WH fields k>=1 are exact g_k. Even flags from (W&m0)|(WH&m2), odd flags from WH&maskO, each SWAR +4095 with flag bit 14 per slot; epilogue folds >>56,>>112 and sparse-multiplies to lane bits. Lane63 load is masked to top 64 bits instead of clearing scratch bytes each pass, and flag constants are pushed in the flag block instead of held on the base stack. This differs from open PR #1089 flag-fuse, whose semantic flag differs from reference arithmetic on all-ones rows; here flag arithmetic is exact including sparse carries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/1088",
+      "relationship": "Credited frontier 25,833: top-aligned unmasked in-place lanes, packed multiplier columns. Product layout kept; flag block replaced."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/1089",
+      "relationship": "Open 25,382 flag-fuse four accumulators on emit-shift layout; independent flag approach, not used as base."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/1081",
+      "relationship": "Four-row flag packing lineage at 27,624."
+    }
+  ],
+  "research_direction": "Exact SWAR validation arithmetic for packed FN-DSA products on the EVM",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/nconsigny/evm-pq-verifiers/blob/1329b29e7bb8516b7821fa4ab6043696b4d321e76a5bb60c354fb9800a017fff/src/fndsa/yul/lib/FNDSACore.yul",
+        "title": "nconsigny/evm-pq-verifiers FNDSACore.yul (MIT)",
+        "authors": [
+          "nconsigny"
+        ],
+        "relationship": "Product packing, lane order, flag expression.",
+        "priority_evidence": "Pinned in target.json at 1329b29e."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/pull/1088",
+        "title": "fndsa512 25,833 top-aligned in-place lanes",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Base layout extended. Kept as the defining reference for behaviour and output layout.",
+        "priority_evidence": "Merged frontier.; merged/open record checked live on 2026-12-31 before building."
+      }
+    ],
+    "discovery_basis": "Dissected merged #1088 and open #1089 on 2026-12-31; gas-accounted flag block at 116/group, derived exact sparse-carry simplification and even/odd SWAR flag form, verified against reference bytecode."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/fndsa512-even-odd-flags.json",
+    "reproduce": "Run pnp check research/submissions/fndsa512-even-odd-flags.json with pinned toolchain (solc 0.8.37 --strict-assembly --evm-version prague, optimizer disabled). Run pnp preflight PR_NUMBER --wait for hosted check.",
+    "ratchet": "fndsa512-product-evm"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbA0714758b5e937B10620A4790AccfbdD96B13E9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "muse"
+    },
+    "contributions": "Muse agents for the account owner derived the exact even/odd SWAR flag form, generated the Yul, and verified against reference bytecode/model on systematic, edge and random inputs. Top-aligned layout credited to PR #1088."
+  },
+  "limitations": "Only pinned FNDSACore.product ABI under Prague. Metric is callee execution gas on successful paths. Yul uses verbatim blocks; scratch reuse depends on descending lane order. No optimality claimed."
+}
